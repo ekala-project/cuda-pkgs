@@ -12,6 +12,5 @@ makeSetupHook {
 
   meta = {
     license = lib.licenses.mit;
-    maintainers = [ ];
   };
 } ./setup-cuda-hook.sh

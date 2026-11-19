@@ -305,7 +305,6 @@ extendMkDerivation {
             [ lib.licenses.nvidiaCudaRedist ]
           else
             [ lib.licenses.nvidiaCuda ];
-        maintainers = [ ];
       };
     }
     // foldl' (
