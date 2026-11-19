@@ -85,7 +85,16 @@ let
 
       maybeGetVersionedCC =
         if hostCCName == "gcc" then
-          version: pkgs."gcc${version}Stdenv" or null
+          # gcc''${N}Stdenv.cc is a gcc-releases variant whose `.override` is the variant
+          # builder, not cc-wrapper; re-wrap so stdenvAdapters.useLibsFrom can override it.
+          version:
+          let
+            gccStdenv' = pkgs."gcc${version}Stdenv" or null;
+          in
+          if gccStdenv' == null then
+            null
+          else
+            pkgs.overrideCC gccStdenv' (pkgs.buildPackages.wrapCC gccStdenv'.cc.cc)
         else
           version: pkgs."llvmPackages_${version}".stdenv or null;
 
