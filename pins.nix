@@ -1,7 +1,7 @@
 {
   core = builtins.fetchGit {
     url = "https://github.com/ekala-project/corepkgs.git";
-    rev = "f61b97b7340aa90aa47731b8655f67f80a2062dc";
+    rev = "4cf11da83e5bc43e34dd47a612fe674a2d7af0a3";
   };
 
   lib = builtins.fetchGit {

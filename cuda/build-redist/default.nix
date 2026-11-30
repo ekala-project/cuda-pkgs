@@ -237,18 +237,12 @@ extendMkDerivation {
             concatMapStringsSep "\n" template patterns;
         in
         ''
-          runHook preInstall
-        ''
-        + ''
           mkdir -p "$out"
           nixLog "moving tree to output out"
           mv * "$out"
         ''
         + ''
           ${concatMapStringsSep "\n" mkMoveToOutputCommand (tail finalAttrs.outputs)}
-        ''
-        + ''
-          runHook postInstall
         '';
 
       inherit doInstallCheck;
@@ -305,7 +299,6 @@ extendMkDerivation {
             [ lib.licenses.nvidiaCudaRedist ]
           else
             [ lib.licenses.nvidiaCuda ];
-        maintainers = [ ];
       };
     }
     // foldl' (

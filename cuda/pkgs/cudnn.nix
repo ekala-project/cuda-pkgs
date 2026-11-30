@@ -41,7 +41,6 @@ buildRedist (
     meta = {
       description = "GPU-accelerated library of primitives for deep neural networks";
       homepage = "https://developer.nvidia.com/cudnn";
-      maintainers = [ ];
     };
   }
 )
